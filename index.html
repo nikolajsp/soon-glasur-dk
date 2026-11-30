@@ -3,6 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {
+  'ad_storage': 'denied',
+  'ad_user_data': 'denied',
+  'ad_personalization': 'denied',
+  'analytics_storage': 'denied',
+  'wait_for_update': 500
+});
+try {
+  if (localStorage.getItem('glasur-cookie-consent') === 'granted') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+  }
+} catch (e) {}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-VLVCKK6RQQ"></script>
+<script>
+gtag('js', new Date());
+gtag('config', 'G-VLVCKK6RQQ');
+</script>
 <meta name="robots" content="index,follow">
 <title>Glasur – guide til glasur på kager og bagværk | glasur.dk</title>
 <meta name="description" content="Lær at lave glasur: flormelisglasur, chokoladeglasur, royal icing og frosting. Tips til konsistens, farve og pynt. glasur.dk kommer snart.">
@@ -46,6 +67,15 @@ ul{padding-left:1.2em} li{margin:.3em 0}
 .note{font-size:.9rem;background:#fff;border:1px solid var(--a2);border-radius:10px;padding:12px 16px;margin-top:2em}
 footer{text-align:center;padding:32px 5vw;background:var(--d);color:#fffc;font-size:.9rem}
 @media(max-width:700px){.hero{background:linear-gradient(160deg,#ff6fae,#5e3a87);min-height:auto}}
+.cookie{position:fixed;z-index:20;left:16px;right:16px;bottom:16px;margin:0 auto;max-width:520px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;background:#fff;color:#222;border:1px solid var(--a2);border-radius:14px;box-shadow:0 10px 28px #5e3a8729;padding:12px 14px;font-size:.9rem;line-height:1.45}
+.cookie[hidden]{display:none}
+.cookie p{margin:0;flex:1 1 200px}
+.cookie .btns{display:flex;gap:8px;flex:0 0 auto}
+.cookie button{font:600 .88rem/1 'Lato',system-ui,sans-serif;border-radius:999px;padding:8px 14px;cursor:pointer}
+.cookie .yes{background:var(--d);color:#fff;border:0}
+.cookie .no{background:#fff;color:var(--d);border:1px solid var(--d)}
+.cookie button:hover{filter:brightness(1.06)}
+.cookie .no:hover{background:var(--l)}
 </style>
 </head>
 <body>
@@ -76,5 +106,35 @@ footer{text-align:center;padding:32px 5vw;background:var(--d);color:#fffc;font-s
 <p>glasur.dk er under opbygning. Vi samler uafhængig, letforståelig og opdateret viden om glasur på dansk, så du hurtigt kan finde svar på de spørgsmål, der fylder mest. Snart udvider vi siden med flere guides, uddybende artikler og praktiske råd. Kig forbi igen om lidt.</p>
 </main>
 <footer>© 2026 glasur.dk · Kommer snart</footer>
+<div id="cookie-banner" class="cookie" role="region" aria-label="Cookies" hidden>
+<p>Vi bruger cookies til at forstå, hvordan glasur.dk bliver brugt. Analyse-cookies sættes kun, hvis du accepterer.</p>
+<div class="btns">
+<button type="button" class="yes" id="cookie-accept">Accepter</button>
+<button type="button" class="no" id="cookie-deny">Afvis</button>
+</div>
+</div>
+<script>
+(function () {
+  var KEY = 'glasur-cookie-consent';
+  var banner = document.getElementById('cookie-banner');
+  var stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  if (stored === 'granted' || stored === 'denied') return;
+  banner.hidden = false;
+  function choose(value) {
+    var update = {analytics_storage: value};
+    if (value === 'denied') {
+      update.ad_storage = 'denied';
+      update.ad_user_data = 'denied';
+      update.ad_personalization = 'denied';
+    }
+    gtag('consent', 'update', update);
+    try { localStorage.setItem(KEY, value); } catch (e) {}
+    banner.hidden = true;
+  }
+  document.getElementById('cookie-accept').addEventListener('click', function () { choose('granted'); });
+  document.getElementById('cookie-deny').addEventListener('click', function () { choose('denied'); });
+})();
+</script>
 </body>
 </html>
